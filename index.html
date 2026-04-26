@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Planner System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="hero">
+    <p class="hero-eye">Travel Planner System</p>
+    <h1 class="hero-title">Plan Your <span>Perfect Trip</span></h1>
+    <p class="hero-sub">Organize flights, hotels, points of interest, budget and your daily schedule — all in one place.</p>
+  </header>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('overview', this)">Overview</button>
+    <button class="nav-tab" onclick="showTab('flights', this)">Flights</button>
+    <button class="nav-tab" onclick="showTab('hotels', this)">Hotels</button>
+    <button class="nav-tab" onclick="showTab('poi', this)">Points of Interest</button>
+    <button class="nav-tab" onclick="showTab('schedule', this)">Schedule</button>
+    <button class="nav-tab" onclick="showTab('budget', this)">Budget</button>
+  </nav>
+
+  <main class="main">
+
+    <!-- OVERVIEW -->
+    <div class="section active" id="sec-overview">
+      <div class="card">
+        <p class="card-title">Trip details</p>
+        <div class="form-row">
+          <div><span class="label">Trip name</span><input type="text" id="trip-name" placeholder="e.g. Europe Summer 2026" oninput="updateOverview()" /></div>
+          <div><span class="label">Destination</span><input type="text" id="trip-dest" placeholder="e.g. Paris, France" oninput="updateOverview()" /></div>
+        </div>
+        <div class="form-row">
+          <div><span class="label">Start date</span><input type="date" id="trip-start" oninput="updateOverview()" /></div>
+          <div><span class="label">End date</span><input type="date" id="trip-end" oninput="updateOverview()" /></div>
+        </div>
+        <div class="form-full">
+          <span class="label">Notes</span>
+          <textarea id="trip-notes" placeholder="Any special notes about your trip..."></textarea>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-label">Flights</div><div class="metric-val" id="ov-flights">0</div></div>
+        <div class="metric"><div class="metric-label">Hotels</div><div class="metric-val" id="ov-hotels">0</div></div>
+        <div class="metric"><div class="metric-label">Interests</div><div class="metric-val" id="ov-poi">0</div></div>
+        <div class="metric"><div class="metric-label">Budget used</div><div class="metric-val" id="ov-budget">$0.00</div></div>
+        <div class="metric"><div class="metric-label">Trip duration</div><div class="metric-val" id="ov-days">0 days</div></div>
+      </div>
+    </div>
+
+    <!-- FLIGHTS -->
+    <div class="section" id="sec-flights">
+      <div class="card">
+        <p class="card-title">Add flight</p>
+        <div class="form-row">
+          <div><span class="label">Airline</span><input type="text" id="fl-airline" placeholder="e.g. Delta, United" /></div>
+          <div><span class="label">Flight number</span><input type="text" id="fl-num" placeholder="e.g. DL204" /></div>
+        </div>
+        <div class="form-row">
+          <div><span class="label">From</span><input type="text" id="fl-from" placeholder="Departure city" /></div>
+          <div><span class="label">To</span><input type="text" id="fl-to" placeholder="Arrival city" /></div>
+        </div>
+        <div class="form-row-3">
+          <div><span class="label">Date</span><input type="date" id="fl-date" /></div>
+          <div><span class="label">Departure time</span><input type="time" id="fl-dep" /></div>
+          <div><span class="label">Arrival time</span><input type="time" id="fl-arr" /></div>
+        </div>
+        <div class="form-row">
+          <div><span class="label">Confirmation #</span><input type="text" id="fl-conf" placeholder="Booking reference" /></div>
+          <div><span class="label">Cost ($)</span><input type="number" id="fl-cost" placeholder="0.00" min="0" step="0.01" /></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="addFlight()">+ Add Flight</button>
+          <button class="btn-secondary" onclick="clearFlight()">Clear</button>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title">My flights</p>
+        <div class="items-list" id="flights-list"><div class="empty">No flights added yet.</div></div>
+      </div>
+    </div>
+
+    <!-- HOTELS -->
+    <div class="section" id="sec-hotels">
+      <div class="card">
+        <p class="card-title">Add hotel</p>
+        <div class="form-row">
+          <div><span class="label">Hotel name</span><input type="text" id="ht-name" placeholder="e.g. Hilton Paris" /></div>
+          <div><span class="label">Location</span><input type="text" id="ht-loc" placeholder="City / Address" /></div>
+        </div>
+        <div class="form-row">
+          <div><span class="label">Check-in date</span><input type="date" id="ht-in" /></div>
+          <div><span class="label">Check-out date</span><input type="date" id="ht-out" /></div>
+        </div>
+        <div class="form-row">
+          <div><span class="label">Confirmation #</span><input type="text" id="ht-conf" placeholder="Booking reference" /></div>
+          <div><span class="label">Cost per night ($)</span><input type="number" id="ht-cost" placeholder="0.00" min="0" step="0.01" /></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="addHotel()">+ Add Hotel</button>
+          <button class="btn-secondary" onclick="clearHotel()">Clear</button>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title">My hotels</p>
+        <div class="items-list" id="hotels-list"><div class="empty">No hotels added yet.</div></div>
+      </div>
+    </div>
+
+    <!-- POINTS OF INTEREST -->
+    <div class="section" id="sec-poi">
+      <div class="card">
+        <p class="card-title">Add point of interest</p>
+        <div class="form-row">
+          <div><span class="label">Place name</span><input type="text" id="poi-name" placeholder="e.g. Eiffel Tower" /></div>
+          <div><span class="label">Category</span>
+            <select id="poi-cat">
+              <option>Landmark</option>
+              <option>Museum</option>
+              <option>Restaurant</option>
+              <option>Park</option>
+              <option>Shopping</option>
+              <option>Entertainment</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div><span class="label">Address</span><input type="text" id="poi-addr" placeholder="Address or area" /></div>
+          <div><span class="label">Estimated cost ($)</span><input type="number" id="poi-cost" placeholder="0.00" min="0" step="0.01" /></div>
+        </div>
+        <div class="form-full">
+          <span class="label">Notes</span>
+          <textarea id="poi-notes" placeholder="Opening hours, tips, reservations needed..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="addPOI()">+ Add Place</button>
+          <button class="btn-secondary" onclick="clearPOI()">Clear</button>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title">My points of interest</p>
+        <div class="items-list" id="poi-list"><div class="empty">No places added yet.</div></div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="section" id="sec-schedule">
+      <div class="card">
+        <p class="card-title">Add schedule item</p>
+        <div class="form-row">
+          <div><span class="label">Date</span><input type="date" id="sc-date" /></div>
+          <div><span class="label">Time</span><input type="time" id="sc-time" /></div>
+        </div>
+        <div class="form-row">
+          <div><span class="label">Activity</span><input type="text" id="sc-act" placeholder="e.g. Visit Louvre Museum" /></div>
+          <div><span class="label">Duration</span><input type="text" id="sc-dur" placeholder="e.g. 2 hours" /></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="addSchedule()">+ Add to Schedule</button>
+          <button class="btn-secondary" onclick="clearSchedule()">Clear</button>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-title">My itinerary</p>
+        <div id="schedule-list"><div class="empty">No schedule items yet.</div></div>
+      </div>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="section" id="sec-budget">
+      <div class="card">
+        <p class="card-title">Budget setup</p>
+        <div class="form-row">
+          <div><span class="label">Total budget ($)</span><input type="number" id="budget-total" placeholder="e.g. 3000" min="0" step="1" oninput="renderBudget()" /></div>
+          <div><span class="label">Currency</span>
+            <select id="budget-currency" onchange="renderBudget()">
+              <option>USD ($)</option>
+              <option>EUR (€)</option>
+              <option>GBP (£)</option>
+              <option>INR (₹)</option>
+              <option>CAD (C$)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-label">Total budget</div><div class="metric-val" id="b-total">$0.00</div></div>
+        <div class="metric"><div class="metric-label">Flights cost</div><div class="metric-val" id="b-flights">$0.00</div></div>
+        <div class="metric"><div class="metric-label">Hotels cost</div><div class="metric-val" id="b-hotels">$0.00</div></div>
+        <div class="metric"><div class="metric-label">Activities cost</div><div class="metric-val" id="b-poi">$0.00</div></div>
+        <div class="metric"><div class="metric-label">Remaining</div><div class="metric-val green" id="b-remaining">$0.00</div></div>
+      </div>
+      <div class="card">
+        <p class="card-title">Budget usage</p>
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px">
+          <span id="b-used-label">$0.00 used</span>
+          <span id="b-pct-label">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="b-progress" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    Travel Planner System &mdash; Built with HTML, CSS &amp; JavaScript
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
